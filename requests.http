@@ -1,0 +1,117 @@
+@host = http://localhost:8080
+
+### Health Check
+GET {{host}}/health
+
+###
+# Criar Conta 1
+POST {{host}}/accounts/create
+Content-Type: application/json
+
+{
+  "owner": "João Silva",
+  "initial_balance": 5000
+}
+
+###
+# Criar Conta 2
+POST {{host}}/accounts/create
+Content-Type: application/json
+
+{
+  "owner": "Maria Santos",
+  "initial_balance": 3000
+}
+
+###
+# Obter Conta
+# Substitua ACCOUNT_ID pelo ID retornado na criação
+GET {{host}}/accounts/get?id=ACCOUNT_ID
+
+###
+# Depositar
+POST {{host}}/accounts/deposit
+Content-Type: application/json
+
+{
+  "account_id": "ACCOUNT_ID",
+  "amount": 1000
+}
+
+###
+# Sacar
+POST {{host}}/accounts/withdraw
+Content-Type: application/json
+
+{
+  "account_id": "ACCOUNT_ID",
+  "amount": 500
+}
+
+###
+# Criar Transação - Crédito
+POST {{host}}/transactions/create
+Content-Type: application/json
+
+{
+  "account_id": "ACCOUNT_ID",
+  "type": "credit",
+  "amount": 250
+}
+
+###
+# Criar Transação - Débito
+POST {{host}}/transactions/create
+Content-Type: application/json
+
+{
+  "account_id": "ACCOUNT_ID",
+  "type": "debit",
+  "amount": 100
+}
+
+###
+# Listar Transações
+GET {{host}}/transactions/list?account_id=ACCOUNT_ID
+
+###
+# Exemplos com cURL
+
+### Criar conta
+# curl -X POST http://localhost:8080/accounts/create \
+#   -H "Content-Type: application/json" \
+#   -d '{
+#     "owner": "João Silva",
+#     "initial_balance": 5000
+#   }'
+
+### Obter conta
+# curl http://localhost:8080/accounts/get?id=ACCOUNT_ID
+
+### Depositar
+# curl -X POST http://localhost:8080/accounts/deposit \
+#   -H "Content-Type: application/json" \
+#   -d '{
+#     "account_id": "ACCOUNT_ID",
+#     "amount": 1000
+#   }'
+
+### Sacar
+# curl -X POST http://localhost:8080/accounts/withdraw \
+#   -H "Content-Type: application/json" \
+#   -d '{
+#     "account_id": "ACCOUNT_ID",
+#     "amount": 500
+#   }'
+
+### Criar transação
+# curl -X POST http://localhost:8080/transactions/create \
+#   -H "Content-Type: application/json" \
+#   -d '{
+#     "account_id": "ACCOUNT_ID",
+#     "type": "credit",
+#     "amount": 250
+#   }'
+
+### Listar transações
+# curl http://localhost:8080/transactions/list?account_id=ACCOUNT_ID
